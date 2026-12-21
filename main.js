@@ -107,13 +107,13 @@ function initTypingEffect() {
   if (!element) return; // Guard: skip if element doesn't exist
 
   // Array of roles to cycle through in the typing animation
-  const roles = [
-    'Full Stack Web Developer',
-    'Laravel & Vue.js Expert',
-    'API Architecture Specialist',
-    'Database Performance Tuner',
-    'DevOps Enthusiast'
-  ];
+ const roles = [
+  'Full Stack Software Engineer',
+  'PHP & Laravel Developer',
+  'Backend & REST API Developer',
+  'Database Optimization Specialist',
+  'Cloud & DevOps Enthusiast'
+];
 
   // State tracking for the typing animation
   let roleIndex = 0;      // Current role being typed
