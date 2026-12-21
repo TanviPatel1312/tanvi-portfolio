@@ -3,27 +3,48 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- SEO Meta Tags: Description and keywords for search engine optimization -->
   <meta name="description" content="Tanvi Patel — Full Stack Web Developer with 5+ years of experience building scalable enterprise applications with PHP, Laravel, and Vue.js. Portfolio showcasing projects, skills, and expertise.">
   <meta name="keywords" content="Tanvi Patel, Full Stack Developer, PHP, Laravel, Vue.js, Web Developer, Portfolio">
   <meta name="author" content="Tanvi Patel">
   <title>Tanvi Patel — Full Stack Developer Portfolio</title>
+
+  <!-- Google Fonts: Preconnect for performance, loading Inter (body) and JetBrains Mono (code) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <!-- Main Stylesheet: Premium light theme with design tokens and responsive layout -->
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <!-- ==================== NAVIGATION ==================== -->
+  <!-- ======================================================================
+       NAVIGATION
+       Fixed top navigation bar with:
+       - Logo linking to hero section
+       - Responsive hamburger toggle for mobile (controlled via JS)
+       - Anchor links to each portfolio section
+       - CTA button to open the resume download modal
+       - Uses BEM naming: nav__container, nav__link, nav__link--cta
+       - ARIA: menubar/menuitem roles, aria-expanded on toggle
+       - Glassmorphism effect applied via CSS when scrolled (.nav--scrolled)
+       ====================================================================== -->
   <nav class="nav" id="main-nav">
     <div class="nav__container">
+      <!-- Logo: Code-style bracket design <TP /> -->
       <a href="#hero" class="nav__logo" aria-label="Tanvi Patel - Home">
         <span class="nav__logo-bracket">&lt;</span>TP<span class="nav__logo-bracket"> /&gt;</span>
       </a>
+
+      <!-- Mobile Hamburger Toggle: 3 bars that animate to X when active -->
       <button class="nav__toggle" id="nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
         <span class="nav__toggle-bar"></span>
         <span class="nav__toggle-bar"></span>
         <span class="nav__toggle-bar"></span>
       </button>
+
+      <!-- Navigation Menu: Anchor links to page sections + resume download CTA -->
       <ul class="nav__menu" id="nav-menu" role="menubar">
         <li role="none"><a href="#about" class="nav__link" role="menuitem">About</a></li>
         <li role="none"><a href="#skills" class="nav__link" role="menuitem">Skills</a></li>
@@ -31,6 +52,7 @@
         <li role="none"><a href="#projects" class="nav__link" role="menuitem">Projects</a></li>
         <li role="none"><a href="#education" class="nav__link" role="menuitem">Education</a></li>
         <li role="none"><a href="#contact" class="nav__link" role="menuitem">Contact</a></li>
+        <!-- Resume Download CTA: Opens the download modal dialog via JavaScript -->
         <li role="none">
           <a href="#" class="nav__link nav__link--cta" id="nav-download-btn" role="menuitem">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -45,9 +67,23 @@
     </div>
   </nav>
 
-  <!-- ==================== HERO SECTION ==================== -->
+  <!-- ======================================================================
+       HERO SECTION
+       Full-viewport landing section featuring:
+       - Animated floating particles (generated via JS, aria-hidden)
+       - Mesh gradient background overlay (CSS-driven)
+       - Availability badge with pulsing green dot
+       - Typing effect cycling through developer roles (JS-powered)
+       - Call-to-action buttons: View Projects + Download Resume
+       - Animated stat counters (data-count attribute, animated via JS)
+       - Avatar with rotating dashed orbit rings
+       - Decorative code snippet showing developer profile
+       - Scroll indicator at bottom
+       ====================================================================== -->
   <section class="hero" id="hero">
+    <!-- Floating particles container: JS creates dots with random positions and animations -->
     <div class="hero__particles" id="hero-particles" aria-hidden="true"></div>
+    <!-- Mesh gradient overlay: Creates soft color blobs using CSS radial-gradients -->
     <div class="hero__grid-overlay" aria-hidden="true"></div>
     <div class="hero__container">
       <div class="hero__content">
@@ -127,7 +163,14 @@
     </div>
   </section>
 
-  <!-- ==================== ABOUT SECTION ==================== -->
+  <!-- ======================================================================
+       ABOUT SECTION (01)
+       Two-column layout with:
+       - Left: Professional summary paragraphs + info cards (location, status)
+       - Right: Animated orbit visualization showing core tech stack
+       - Orbit rings rotate in opposite directions (CSS animation)
+       - Orbit items counter-rotate to stay readable
+       ====================================================================== -->
   <section class="section about" id="about">
     <div class="section__container">
       <div class="section__header">
@@ -189,7 +232,16 @@
     </div>
   </section>
 
-  <!-- ==================== SKILLS SECTION ==================== -->
+  <!-- ======================================================================
+       SKILLS SECTION (02)
+       2-column grid of skill category cards:
+       - Backend: PHP, Laravel, APIs, OAuth2
+       - Frontend: Vue.js, Nuxt.js, JavaScript ecosystem
+       - Databases & Cloud: MySQL, MongoDB, Firebase, AWS
+       - DevOps & Tools: Docker, Redis, CI/CD, Git
+       Each card uses color-coded tags (--primary, --accent, --warm, --cool)
+       Cards feature gradient top-border and glow effect on hover
+       ====================================================================== -->
   <section class="section skills" id="skills">
     <div class="section__container">
       <div class="section__header">
@@ -275,7 +327,17 @@
     </div>
   </section>
 
-  <!-- ==================== EXPERIENCE SECTION ==================== -->
+  <!-- ======================================================================
+       EXPERIENCE SECTION (03)
+       Vertical timeline layout with 3 positions:
+       1. Full Stack Developer (Freelance) — Jan 2025 - Present
+       2. Software Engineer (Radixweb) — May 2024 - Dec 2024
+       3. Junior Software Engineer (ArsenalTech) — Jan 2021 - Apr 2024
+       Timeline uses CSS Grid (marker column + content column)
+       Each item has: dot marker, connecting line, content card
+       ArsenalTech entry includes a promotion badge
+       Tech tags shown at bottom of each entry
+       ====================================================================== -->
   <section class="section experience" id="experience">
     <div class="section__container">
       <div class="section__header">
@@ -370,7 +432,17 @@
     </div>
   </section>
 
-  <!-- ==================== PROJECTS SECTION ==================== -->
+  <!-- ======================================================================
+       PROJECTS SECTION (04)
+       2-column grid of project cards (using <article> for semantics):
+       1. Global Conference Management System (featured — spans 2 columns)
+       2. Inventory & POS Sync Engine
+       3. Cosmetry — Cosmetic Lab Platform
+       4. Print Partners — Web App Platform
+       Each card includes: icon, category badge, description, tech tags
+       Featured/metric cards show quantified impact (hours saved, % faster)
+       Hover triggers glow effect via ::after pseudo-element
+       ====================================================================== -->
   <section class="section projects" id="projects">
     <div class="section__container">
       <div class="section__header">
@@ -489,7 +561,17 @@
     </div>
   </section>
 
-  <!-- ==================== EDUCATION SECTION ==================== -->
+  <!-- ======================================================================
+       EDUCATION SECTION (05)
+       Two-column layout:
+       - Left: Degree cards (MCA from CHARUSAT, BCA from DDU)
+       - Right: Certifications & leadership list
+         - AWS Cloud Practitioner
+         - NPTEL Java Certification
+         - Learnvern Software Testing
+         - Tech Event Coordinator (IGNITE, CHARUSAT)
+         - Student Discipline Coordinator (DDU)
+       ====================================================================== -->
   <section class="section education" id="education">
     <div class="section__container">
       <div class="section__header">
@@ -564,7 +646,16 @@
     </div>
   </section>
 
-  <!-- ==================== CONTACT SECTION ==================== -->
+  <!-- ======================================================================
+       CONTACT SECTION (06)
+       4-column grid of contact cards linking to:
+       - Email (mailto:)
+       - Phone (tel:)
+       - LinkedIn (external, noopener noreferrer)
+       - GitHub (external, noopener noreferrer)
+       Each card features icon animation on hover (scale + gradient fill)
+       Bottom CTA button also opens the resume download modal
+       ====================================================================== -->
   <section class="section contact" id="contact">
     <div class="section__container">
       <div class="section__header">
@@ -625,7 +716,10 @@
     </div>
   </section>
 
-  <!-- ==================== FOOTER ==================== -->
+  <!-- ======================================================================
+       FOOTER
+       Contains logo, tagline, copyright notice, and external links
+       ====================================================================== -->
   <footer class="footer" id="footer">
     <div class="footer__container">
       <div class="footer__top">
@@ -645,7 +739,16 @@
     </div>
   </footer>
 
-  <!-- ==================== DOWNLOAD MODAL ==================== -->
+  <!-- ======================================================================
+       DOWNLOAD MODAL
+       Native <dialog> element for resume download:
+       - Opened via JS showModal() from 3 trigger buttons (nav, hero, contact)
+       - Backdrop click and Escape key close the modal natively
+       - Two download options:
+         1. Detailed Resume (Tanvi_Patel_Resume (1).pdf)
+         2. Compact Resume (Tanvi_Patel_Resume.pdf)
+       - Uses HTML5 download attribute for direct file download
+       ====================================================================== -->
   <dialog class="modal" id="download-modal">
     <div class="modal__backdrop" data-close-modal></div>
     <div class="modal__content">
@@ -704,6 +807,7 @@
     </div>
   </dialog>
 
+  <!-- Main JavaScript: Navigation, typing effect, scroll reveals, counters, particles, modal -->
   <script src="main.js"></script>
 </body>
 </html>

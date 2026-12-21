@@ -1,8 +1,20 @@
 /**
  * Tanvi Patel — Portfolio JavaScript
- * Handles navigation, typing effect, scroll reveals, counters, particles, and download modal.
+ * =================================
+ * 
+ * This file handles all interactive behavior for the portfolio:
+ * - initNavigation()     : Sticky nav, mobile menu toggle, active link highlighting
+ * - initTypingEffect()   : Typewriter animation cycling through developer roles
+ * - initScrollReveal()   : IntersectionObserver-based fade-in animations on scroll
+ * - initCounterAnimation(): Animated number counters in the hero stats section
+ * - initParticles()      : Floating decorative dots in the hero background
+ * - initDownloadModal()  : Resume download dialog (native <dialog> API)
+ * - initSmoothScroll()   : Enhanced smooth scroll for anchor links
+ *
+ * All features respect prefers-reduced-motion for accessibility.
  */
 
+// Initialize all modules once the DOM is fully loaded
 document.addEventListener('DOMContentLoaded', () => {
   initNavigation();
   initTypingEffect();
@@ -15,14 +27,21 @@ document.addEventListener('DOMContentLoaded', () => {
 
 /* ============================================
    NAVIGATION
+   Handles:
+   1. Scroll detection — adds .nav--scrolled class for glassmorphism backdrop
+   2. Mobile hamburger toggle — opens/closes slide-in menu
+   3. Auto-close menu on link click (mobile UX)
+   4. Active link highlighting using IntersectionObserver on sections
    ============================================ */
 function initNavigation() {
+  // Cache DOM references for navigation elements
   const nav = document.getElementById('main-nav');
   const toggle = document.getElementById('nav-toggle');
   const menu = document.getElementById('nav-menu');
   const links = menu.querySelectorAll('.nav__link');
 
-  // Scroll state
+  // Track scroll position to toggle glassmorphism nav background
+  // Uses passive listener for scroll performance optimization
   let lastScroll = 0;
   window.addEventListener('scroll', () => {
     const currentScroll = window.scrollY;
@@ -51,6 +70,8 @@ function initNavigation() {
   });
 
   // Active link highlighting on scroll
+  // Uses IntersectionObserver with offset margins to detect which section
+  // is currently in the viewport "sweet spot" (top 20-30% of screen)
   const sections = document.querySelectorAll('section[id]');
   const observerOptions = { rootMargin: '-20% 0px -70% 0px', threshold: 0 };
 
@@ -72,11 +93,20 @@ function initNavigation() {
 
 /* ============================================
    TYPING EFFECT
+   Creates a typewriter animation in the hero section that:
+   1. Types out a role title character by character
+   2. Pauses briefly when fully typed
+   3. Deletes the text character by character
+   4. Moves to the next role and repeats
+   Typing speed varies slightly (60-100ms) for realism.
+   Deletion is faster (30ms per character) for natural feel.
+   CSS adds a blinking cursor via ::after pseudo-element.
    ============================================ */
 function initTypingEffect() {
   const element = document.getElementById('typed-role');
-  if (!element) return;
+  if (!element) return; // Guard: skip if element doesn't exist
 
+  // Array of roles to cycle through in the typing animation
   const roles = [
     'Full Stack Web Developer',
     'Laravel & Vue.js Expert',
@@ -85,10 +115,11 @@ function initTypingEffect() {
     'DevOps Enthusiast'
   ];
 
-  let roleIndex = 0;
-  let charIndex = 0;
-  let isDeleting = false;
-  let isPaused = false;
+  // State tracking for the typing animation
+  let roleIndex = 0;      // Current role being typed
+  let charIndex = 0;      // Current character position
+  let isDeleting = false;  // Whether we're in delete mode
+  let isPaused = false;    // Whether we're pausing after full type
 
   function type() {
     const currentRole = roles[roleIndex];
@@ -132,8 +163,20 @@ function initTypingEffect() {
 
 /* ============================================
    SCROLL REVEAL
+   Adds fade-in-from-bottom animations to elements as they
+   enter the viewport. Uses IntersectionObserver for performance.
+   
+   How it works:
+   1. Selects all major content elements (headers, cards, etc.)
+   2. Adds .reveal class (sets opacity:0, translateY:1.5rem)
+   3. Adds stagger delay classes (.reveal--delay-1 through --delay-4)
+      to sibling elements for cascading effect
+   4. IntersectionObserver adds .reveal--visible when element enters
+      viewport, triggering the CSS transition
+   5. Elements are unobserved after reveal (one-time animation)
    ============================================ */
 function initScrollReveal() {
+  // Select all elements that should animate on scroll
   // Add reveal class to section elements
   const revealTargets = document.querySelectorAll(
     '.section__header, .about__text, .about__visual, ' +
@@ -170,10 +213,19 @@ function initScrollReveal() {
 
 /* ============================================
    COUNTER ANIMATION
+   Animates hero stat numbers from 0 to their target value.
+   
+   How it works:
+   1. Finds elements with [data-count] attribute (e.g., data-count="5")
+   2. IntersectionObserver triggers animation when 50% visible
+   3. Uses requestAnimationFrame for smooth 60fps animation
+   4. Ease-out cubic easing (1 - (1-t)^3) for natural deceleration
+   5. Animation runs for 1500ms total
+   6. Each counter only animates once (unobserved after trigger)
    ============================================ */
 function initCounterAnimation() {
   const counters = document.querySelectorAll('[data-count]');
-  if (!counters.length) return;
+  if (!counters.length) return; // Guard: skip if no counters found
 
   const counterObserver = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
@@ -186,9 +238,13 @@ function initCounterAnimation() {
 
   counters.forEach(counter => counterObserver.observe(counter));
 
+  /**
+   * Animate a single counter element from 0 to its data-count value.
+   * @param {HTMLElement} el - Element with data-count attribute
+   */
   function animateCounter(el) {
     const target = parseInt(el.getAttribute('data-count'), 10);
-    const duration = 1500;
+    const duration = 1500; // Animation duration in milliseconds
     const startTime = performance.now();
 
     function update(currentTime) {
@@ -212,16 +268,25 @@ function initCounterAnimation() {
 
 /* ============================================
    PARTICLES (Hero Background)
+   Creates floating decorative dots in the hero section.
+   
+   Features:
+   - 40 particles with randomized size (2-6px), position, and animation
+   - Uses indigo/violet/rose color palette matching the light theme
+   - Low opacity (0.08-0.33) for subtle, non-distracting effect
+   - Float animation with random translation and scale changes
+   - Respects prefers-reduced-motion: skips entirely if user prefers
+   - Keyframes are dynamically injected to avoid CSS file bloat
    ============================================ */
 function initParticles() {
   const container = document.getElementById('hero-particles');
-  if (!container) return;
+  if (!container) return; // Guard: skip if container doesn't exist
 
-  // Respect reduced motion
+  // Accessibility: Don't create particles if user prefers reduced motion
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (prefersReducedMotion) return;
 
-  const particleCount = 40;
+  const particleCount = 40; // Number of floating dots to create
 
   for (let i = 0; i < particleCount; i++) {
     const particle = document.createElement('div');
@@ -252,7 +317,8 @@ function initParticles() {
     container.appendChild(particle);
   }
 
-  // Inject keyframes
+  // Dynamically inject float-particle keyframes into <head>
+  // Only created once (checked by ID to prevent duplicates)
   if (!document.getElementById('particle-keyframes')) {
     const style = document.createElement('style');
     style.id = 'particle-keyframes';
@@ -267,6 +333,7 @@ function initParticles() {
     document.head.appendChild(style);
   }
 
+  /** Generate random offset value between -40 and 40 pixels */
   function rand() {
     return (Math.random() - 0.5) * 80;
   }
@@ -274,15 +341,25 @@ function initParticles() {
 
 /* ============================================
    DOWNLOAD MODAL
+   Controls the resume download dialog using native <dialog> API.
+   
+   Features:
+   - 3 trigger buttons (nav CTA, hero button, contact CTA)
+   - Uses dialog.showModal() for proper modal behavior (focus trapping, backdrop)
+   - Close via: X button, backdrop click, or Escape key (native <dialog>)
+   - Auto-closes after clicking a download option (300ms delay for UX)
+   - Two download options: Detailed PDF and Compact PDF
    ============================================ */
 function initDownloadModal() {
   const modal = document.getElementById('download-modal');
-  if (!modal) return;
+  if (!modal) return; // Guard: skip if modal element doesn't exist
 
+  // Collect all buttons that should open the download modal
+  // .filter(Boolean) removes null entries if any button ID doesn't exist
   const openButtons = [
-    document.getElementById('nav-download-btn'),
-    document.getElementById('hero-download-btn'),
-    document.getElementById('contact-download-btn'),
+    document.getElementById('nav-download-btn'),      // Navigation bar CTA
+    document.getElementById('hero-download-btn'),      // Hero section button
+    document.getElementById('contact-download-btn'),   // Contact section CTA
   ].filter(Boolean);
 
   const closeBtn = document.getElementById('modal-close-btn');
@@ -295,10 +372,12 @@ function initDownloadModal() {
     });
   });
 
+  // Close button (X) in the modal header
   closeBtn?.addEventListener('click', () => modal.close());
+  // Backdrop click closes the modal (the invisible overlay behind the content)
   backdrop?.addEventListener('click', () => modal.close());
 
-  // Close on Escape is native for <dialog>
+  // Note: Escape key closes the dialog natively — no JS needed for <dialog>
 
   // Close modal on download link click (after brief delay for UX)
   modal.querySelectorAll('.modal__option').forEach(option => {
@@ -310,13 +389,19 @@ function initDownloadModal() {
 
 /* ============================================
    SMOOTH SCROLL (Enhanced)
+   Adds smooth scrolling behavior to all anchor links (href="#...").
+   Skips links with href="#" (used for download modal buttons).
+   Uses native scrollIntoView with smooth behavior.
+   Note: CSS scroll-behavior:smooth handles most cases, but this
+   provides explicit control and preventDefault for better UX.
    ============================================ */
 function initSmoothScroll() {
   document.querySelectorAll('a[href^="#"]').forEach(anchor => {
     anchor.addEventListener('click', function(e) {
       const href = this.getAttribute('href');
-      if (href === '#') return; // Skip download buttons
+      if (href === '#') return; // Skip download buttons (they open the modal)
 
+      // Find the target section and scroll to it smoothly
       const target = document.querySelector(href);
       if (target) {
         e.preventDefault();
