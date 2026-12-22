@@ -17,6 +17,7 @@
 <link href="styles.css" rel="stylesheet"/>
 </head>
 <body>
+<a class="skip-link" href="#about">Skip to content</a>
 <!-- ======================================================================
        NAVIGATION
        Fixed top navigation bar with:
@@ -35,22 +36,22 @@
 <span class="nav__logo-bracket">&lt;</span>TP<span class="nav__logo-bracket"> /&gt;</span>
 </a>
 <!-- Mobile Hamburger Toggle: 3 bars that animate to X when active -->
-<button aria-expanded="false" aria-label="Toggle navigation menu" class="nav__toggle" id="nav-toggle">
+<button aria-controls="nav-menu" aria-expanded="false" aria-label="Toggle navigation menu" class="nav__toggle" id="nav-toggle">
 <span class="nav__toggle-bar"></span>
 <span class="nav__toggle-bar"></span>
 <span class="nav__toggle-bar"></span>
 </button>
 <!-- Navigation Menu: Anchor links to page sections + resume download CTA -->
-<ul class="nav__menu" id="nav-menu" role="menubar">
-<li role="none"><a class="nav__link" href="#about" role="menuitem">About</a></li>
-<li role="none"><a class="nav__link" href="#skills" role="menuitem">Skills</a></li>
-<li role="none"><a class="nav__link" href="#experience" role="menuitem">Experience</a></li>
-<li role="none"><a class="nav__link" href="#projects" role="menuitem">Projects</a></li>
-<li role="none"><a class="nav__link" href="#education" role="menuitem">Education</a></li>
-<li role="none"><a class="nav__link" href="#contact" role="menuitem">Contact</a></li>
+<ul class="nav__menu" id="nav-menu">
+<li><a class="nav__link" href="#about">About</a></li>
+<li><a class="nav__link" href="#skills">Skills</a></li>
+<li><a class="nav__link" href="#experience">Experience</a></li>
+<li><a class="nav__link" href="#projects">Projects</a></li>
+<li><a class="nav__link" href="#education">Education</a></li>
+<li><a class="nav__link" href="#contact">Contact</a></li>
 <!-- Resume Download CTA: Opens the download modal dialog via JavaScript -->
-<li role="none">
-<a class="nav__link nav__link--cta" href="#" id="nav-download-btn" role="menuitem">
+<li>
+<a class="nav__link nav__link--cta" href="Tanvi_Patel_Resume.pdf" id="nav-download-btn">
 <svg aria-hidden="true" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16">
 <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
 <polyline points="7 10 12 15 17 10"></polyline>
@@ -77,9 +78,7 @@
        ====================================================================== -->
 <section class="hero" id="hero">
 <!-- Floating particles container: JS creates dots with random positions and animations -->
-<div aria-hidden="true" class="hero__particles" id="hero-particles"></div>
 <!-- Mesh gradient overlay: Creates soft color blobs using CSS radial-gradients -->
-<div aria-hidden="true" class="hero__grid-overlay"></div>
 <div class="hero__container">
 <div class="hero__content">
 <div class="hero__badge">
@@ -88,8 +87,8 @@
         </div>
 <h1 class="hero__title">
 <span class="hero__greeting">Hi, I'm</span>
-<span class="hero__name">Tanvi Patel</span>
-<span class="hero__role" id="typed-role"></span>
+<span class="hero__name">Tanvi <span class="rose-name">Patel</span></span>
+<span class="hero__role" id="typed-role">Full Stack Software Engineer</span>
 </h1>
 <p class="hero__description">Full Stack Software Engineer with 5+ years of experience, including internship experience, building web applications with PHP, Laravel, MySQL and Vue.js. Authorized to work in the United States without sponsorship.</p>
 <div class="hero__actions">
@@ -100,7 +99,7 @@
 <polyline points="12 5 19 12 12 19"></polyline>
 </svg>
 </a>
-<a class="btn btn--glass" href="#" id="hero-download-btn">
+<a class="btn btn--glass" href="Tanvi_Patel_Resume.pdf" id="hero-download-btn">
 <svg aria-hidden="true" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="18">
 <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
 <polyline points="7 10 12 15 17 10"></polyline>
@@ -111,40 +110,15 @@
 </div>
 <div class="hero__stats">
 <div class="hero__stat">
-<span class="hero__stat-number" data-count="5">0</span><span class="hero__stat-plus">+</span>
+<span class="hero__stat-number" data-count="5">5</span><span class="hero__stat-plus">+</span>
 <span class="hero__stat-label">Years Exp.</span>
 </div>
-
-
-
-
-</div>
+<div class="hero__stat"><span class="hero__stat-number">6</span><span class="hero__stat-label">Featured projects</span></div><div class="hero__stat"><span class="hero__stat-number">3</span><span class="hero__stat-label">Organizations</span></div></div>
 </div>
 <div class="hero__visual">
 <div class="hero__avatar-wrapper">
-<div aria-hidden="true" class="hero__avatar-ring"></div>
-<div aria-hidden="true" class="hero__avatar-ring hero__avatar-ring--2"></div>
-<img alt="Tanvi Patel - Full Stack Developer" class="hero__avatar" height="280" src="assets/avatar-logo.png" width="280"/>
+<img alt="Tanvi Patel - Full Stack Developer" class="hero__avatar" height="280" src="assets/profile.jpeg" width="280"/></div>
 </div>
-<div aria-hidden="true" class="hero__code-snippet">
-<div class="hero__code-header">
-<span class="hero__code-dot hero__code-dot--red"></span>
-<span class="hero__code-dot hero__code-dot--yellow"></span>
-<span class="hero__code-dot hero__code-dot--green"></span>
-<span class="hero__code-filename">developer.js</span>
-</div>
-<pre class="hero__code-body"><code><span class="code-keyword">const</span> <span class="code-var">developer</span> = {
-  <span class="code-key">name</span>: <span class="code-string">"Tanvi Patel"</span>,
-  <span class="code-key">role</span>: <span class="code-string">"Full Stack Dev"</span>,
-  <span class="code-key">stack</span>: [<span class="code-string">"Laravel"</span>, <span class="code-string">"Vue.js"</span>],
-  <span class="code-key">passion</span>: <span class="code-string">"Clean Code"</span>,
-};</code></pre>
-</div>
-</div>
-</div>
-<div aria-hidden="true" class="hero__scroll-indicator">
-<span class="hero__scroll-text">Scroll</span>
-<div class="hero__scroll-line"></div>
 </div>
 </section>
 <!-- ======================================================================
@@ -178,24 +152,6 @@
 <div class="about__info-card">
 <svg aria-hidden="true" fill="none" height="20" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="20"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
 <span>No Sponsorship Required</span>
-</div>
-</div>
-</div>
-<div class="about__visual">
-<div class="about__tech-orbit">
-<div class="about__orbit-center">
-<span class="about__orbit-label">Core<br/>Stack</span>
-</div>
-<div aria-hidden="true" class="about__orbit-ring about__orbit-ring--1">
-<div class="about__orbit-item" style="--orbit-delay: 0s;">PHP</div>
-<div class="about__orbit-item" style="--orbit-delay: -5s;">Laravel</div>
-<div class="about__orbit-item" style="--orbit-delay: -10s;">Vue.js</div>
-</div>
-<div aria-hidden="true" class="about__orbit-ring about__orbit-ring--2">
-<div class="about__orbit-item" style="--orbit-delay: -2s;">MySQL</div>
-<div class="about__orbit-item" style="--orbit-delay: -6s;">Docker</div>
-<div class="about__orbit-item" style="--orbit-delay: -10s;">Redis</div>
-<div class="about__orbit-item" style="--orbit-delay: -14s;">Nuxt</div>
 </div>
 </div>
 </div>
@@ -237,7 +193,7 @@
 </svg>
 </div>
 <h3 class="skill-card__title">Frontend</h3>
-<div class="skill-card__tags"><span class="skill-tag">Vue.js</span><span class="skill-tag">Nuxt.js</span><span class="skill-tag">JavaScript</span><span class="skill-tag">HTML5</span><span class="skill-tag">CSS3</span><span class="skill-tag">WebSockets</span></div>
+<div class="skill-card__tags"><span class="skill-tag">Vue.js</span><span class="skill-tag">Nuxt.js</span><span class="skill-tag">JavaScript</span><span class="skill-tag">HTML5</span><span class="skill-tag">CSS3</span><span class="skill-tag">WebSockets</span><span class="skill-tag">Livewire</span><span class="skill-tag">jQuery</span></div>
 </div>
 <!-- Databases -->
 <div class="skill-card" id="skill-databases">
@@ -262,7 +218,6 @@
 </div>
 </div>
 </section>
-
 <section class="section experience" id="experience">
 <div class="section__container">
 <div class="section__header">
@@ -270,14 +225,13 @@
 <h2 class="section__title">Work <span class="gradient-text">Experience</span></h2>
 </div>
 <div class="timeline">
-
 <div class="timeline__item" id="exp-freelance">
 <div class="timeline__marker">
 <div class="timeline__dot"></div>
 <div class="timeline__line"></div>
 </div>
 <div class="timeline__content">
-<div class="timeline__header">
+<div class="timeline__header"><span aria-hidden="true" class="company-monogram">CB</span>
 <div>
 <h3 class="timeline__title">Full Stack Developer (Contractor)</h3>
 <span class="timeline__company">Customers Bank</span>
@@ -294,7 +248,7 @@
 <div class="timeline__line"></div>
 </div>
 <div class="timeline__content">
-<div class="timeline__header">
+<div class="timeline__header"><span aria-hidden="true" class="company-monogram">RW</span>
 <div>
 <h3 class="timeline__title">Software Engineer</h3>
 <span class="timeline__company">Radixweb, Ahmedabad, India</span>
@@ -317,7 +271,7 @@
 <div class="timeline__dot"></div>
 </div>
 <div class="timeline__content">
-<div class="timeline__header">
+<div class="timeline__header"><span aria-hidden="true" class="company-monogram">AT</span>
 <div>
 <h3 class="timeline__title">Junior Software Engineer</h3>
 <span class="timeline__company">ArsenalTech Pvt. Ltd., Ahmedabad, India</span>
@@ -342,83 +296,207 @@
 </div>
 </div>
 </section>
-
 <section class="section projects" id="projects">
 <div class="section__container">
 <div class="section__header">
-<span class="section__label">04 — Featured Work</span>
-<h2 class="section__title">Key <span class="gradient-text">Projects</span></h2>
+<span class="section__label">04 — SELECTED WORK</span>
+<h2 class="section__title">
+                Featured <span class="gradient-text">Projects</span>
+</h2>
+<p class="projects__intro">
+                A selection of enterprise applications, backend systems
+                and digital solutions I have contributed to throughout
+                my software engineering career.
+            </p>
 </div>
 <div class="projects__grid">
-<!-- Project 1 -->
-<article class="project-card project-card--featured" id="project-conference">
-<div aria-hidden="true" class="project-card__glow"></div>
-<div class="project-card__header">
-<div class="project-card__icon">
-<svg aria-hidden="true" fill="none" height="28" stroke="currentColor" stroke-width="1.5" viewbox="0 0 24 24" width="28">
-<path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
-</svg>
-</div>
-<span class="project-card__badge">Enterprise</span>
-</div>
-<h3 class="project-card__title">Global Conference Management System</h3>
-<p class="project-card__description">Supported conference booking and event workflows, relational data structures and investigation of payment-related inconsistencies.</p>
-<div class="project-card__tech">
-<span>Laravel</span><span>MySQL</span><span>REST APIs</span><span>Laravel Filament</span>
-</div>
-
-</article>
-<!-- Project 2 -->
+<!-- PROJECT 01 -->
 <article class="project-card" id="project-inventory">
-<div aria-hidden="true" class="project-card__glow"></div>
-<div class="project-card__header">
-<div class="project-card__icon">
-<svg aria-hidden="true" fill="none" height="28" stroke="currentColor" stroke-width="1.5" viewbox="0 0 24 24" width="28">
-<path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" x2="21" y1="6" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path>
-</svg>
+<div aria-hidden="true" class="project-showcase showcase--inventory">
+<span class="showcase__number">01 / DATA ENGINEERING</span>
+<div class="mini-dashboard">
+<div class="mini-dashboard__header">
+<span>Inventory Sync</span>
+<span class="mini-status">● POS</span>
 </div>
-<span class="project-card__badge">Integration</span>
+<div class="mini-dashboard__stats">
+<div>
+<small>POS Records</small>
+<strong>~2.5M</strong>
 </div>
-<h3 class="project-card__title">Inventory &amp; POS Sync Engine</h3>
-<p class="project-card__description">Supported migration and synchronization of approximately 2.5 million POS records between VendHQ and HikeUp using chunk processing, store-specific handling and validation. Developed inventory features, automated jobs and integrations.</p>
-<div class="project-card__tech">
-<span>PHP</span><span>Laravel</span><span>MySQL</span><span>Webhooks</span>
+<div>
+<small>Integration</small>
+<strong>2 Systems</strong>
 </div>
-</article>
-<!-- Project 3 -->
-<article class="project-card" id="project-cosmetry">
-<div aria-hidden="true" class="project-card__glow"></div>
-<div class="project-card__header">
-<div class="project-card__icon">
-<svg aria-hidden="true" fill="none" height="28" stroke="currentColor" stroke-width="1.5" viewbox="0 0 24 24" width="28">
-<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path>
-</svg>
 </div>
-<span class="project-card__badge">B2B Platform</span>
-</div>
-<h3 class="project-card__title">Cosmetry — Cosmetic Lab Platform</h3>
-<p class="project-card__description">Troubleshot application and data issues in a custom PHP MVC compliance platform, collaborating with engineers and clients to resolve production issues.</p>
-<div class="project-card__tech">
-<span>Custom PHP MVC</span><span>MongoDB</span><span>AWS</span>
-</div>
-</article>
-<!-- Project 4 -->
-<article class="project-card" id="project-printpartners">
-<div aria-hidden="true" class="project-card__glow"></div>
-<div class="project-card__header">
-<div class="project-card__icon">
-<svg aria-hidden="true" fill="none" height="28" stroke="currentColor" stroke-width="1.5" viewbox="0 0 24 24" width="28">
-<polyline points="6 9 6 2 18 2 18 9"></polyline><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect height="8" width="12" x="6" y="14"></rect>
-</svg>
-</div>
-<span class="project-card__badge">Real-Time</span>
-</div>
-<h3 class="project-card__title">Print Partners — Web App Platform</h3>
-<p class="project-card__description">Worked on a web application using Vue.js, Nuxt.js, Laravel and WebSockets.</p>
-<div class="project-card__tech">
-<span>Vue.js</span><span>Nuxt.js</span><span>Laravel</span><span>WebSockets</span>
+<div class="mini-dashboard__flow">
+<span>VendHQ</span>
+<span>⇄</span>
+<span>HikeUp</span>
 </div>
 
+</div>
+<span class="preview-label">
+        Illustrative Project Preview
+    </span>
+</div>
+<div class="project-card__body">
+<span class="project-category">Backend &amp; Integration</span>
+<h3 class="project-card__title">
+                        Inventory &amp; POS Sync Engine
+                    </h3>
+<p class="project-card__description">
+                        Supported the migration and synchronization of
+                        approximately 2.5 million POS records using chunk
+                        processing, store-specific handling and validation.
+                        Developed inventory features, automated jobs and
+                        third-party integrations.
+                    </p>
+<div class="project-card__tech">
+<span>PHP</span>
+<span>Laravel</span>
+<span>MySQL</span>
+<span>REST APIs</span>
+<span>Webhooks</span>
+</div>
+</div>
+</article>
+<!-- PROJECT 02 -->
+<article class="project-card" id="project-conference">
+<div aria-hidden="true" class="project-showcase showcase--conference">
+<span class="showcase__number">02 / ENTERPRISE PLATFORM</span>
+<div class="mini-dashboard">
+<div class="mini-dashboard__header">
+<span>Conference Manager</span>
+<span class="mini-status">● Events</span>
+</div>
+<div class="mini-dashboard__stats">
+<div>
+<small>Management</small>
+<strong>Events</strong>
+</div>
+<div>
+<small>Workflow</small>
+<strong>Bookings</strong>
+</div>
+</div>
+<div class="mini-table">
+<div><span>Registration</span><b>Booking</b></div>
+<div><span>Transactions</span><b>Payment</b></div>
+<div><span>Conference</span><b>Events</b></div>
+</div>
+</div>
+<span class="preview-label">Illustrative Project Preview</span>
+</div>
+<div class="project-card__body">
+<span class="project-category">Enterprise Application</span>
+<h3 class="project-card__title">
+                        Global Conference Management System
+                    </h3>
+<p class="project-card__description">
+                        Supported conference booking and event workflows,
+                        relational data structures and investigation of
+                        payment-related inconsistencies.
+                    </p>
+<div class="project-card__tech">
+<span>Laravel</span>
+<span>MySQL</span>
+<span>REST APIs</span>
+<span>Laravel Filament</span>
+</div>
+</div>
+</article>
+<!-- PROJECT 03 -->
+<article class="project-card" id="project-esign">
+<div aria-hidden="true" class="project-showcase showcase--esign">
+<span class="showcase__number">03 / DIGITAL DOCUMENTS</span>
+<div class="mini-dashboard">
+<div class="mini-dashboard__header">
+<span>Document Workspace</span>
+<span class="mini-status">● E-Sign</span>
+</div>
+<div class="mini-document">
+<div class="mini-document__page">
+<strong>Agreement.pdf</strong>
+<i></i>
+<i></i>
+<i></i>
+<em>Signature</em>
+</div>
+<div class="mini-document__actions">
+<span>Document</span>
+<span>Review</span>
+<span class="mini-action">Sign Document</span>
+</div>
+</div>
+</div>
+<span class="preview-label">Illustrative Project Preview</span>
+</div>
+<div class="project-card__body">
+<span class="project-category">Document Management</span>
+<h3 class="project-card__title">
+                        Electronic Signature System
+                    </h3>
+<p class="project-card__description">
+                        Contributed to an electronic signature application
+                        focused on digital document workflows and
+                        electronic signing.
+                    </p>
+<div class="project-card__tech">
+<span>E-Signature</span>
+<span>Document Workflows</span>
+</div>
+</div>
+</article>
+<!-- PROJECT 04 -->
+<article class="project-card" id="project-uptechnology">
+<div aria-hidden="true" class="project-showcase showcase--compliance"><span class="showcase__number">04 / ENTERPRISE APPLICATION</span><div class="mini-dashboard"><div class="mini-dashboard__header"><span>UpTechnology</span></div><div class="mini-dashboard__stats"><div><small>Architecture</small><strong>Multi-Domain</strong></div><div><small>Framework</small><strong>Laravel</strong></div></div><div class="mini-table"><div><span>Audit Management</span><b>Audit</b></div><div><span>Rates Management</span><b>Rates</b></div><div><span>CAPA Claims</span><b>Claims</b></div></div></div><span class="preview-label">Illustrative Project Preview</span></div>
+<div class="project-card__body">
+<span class="project-category">Enterprise Application Modernization</span>
+<h3 class="project-card__title">UpTechnology — Audit, Rates &amp; CAPA Platform</h3>
+<p class="project-card__description">Enhanced an existing platform used by UK companies to manage audit information, rates and CAPA claims. Implemented new features, upgraded Laravel, configured domains and subdomains, and delivered database changes, fixes and testing within strict deadlines.</p>
+<div class="project-card__tech"><span>PHP</span><span>Laravel</span><span>MySQL</span><span>Livewire</span><span>JavaScript</span><span>jQuery</span></div>
+</div>
+</article>
+<!-- PROJECT 05 -->
+<article class="project-card" id="project-cosmetry">
+<div aria-hidden="true" class="project-showcase showcase--cosmetry"><span class="showcase__number">05 / B2B PLATFORM</span><div class="mini-dashboard"><div class="mini-dashboard__header"><span>Cosmetic Lab</span></div><div class="mini-dashboard__stats"><div><small>Application</small><strong>Lab Data</strong></div><div><small>Management</small><strong>Compliance</strong></div></div><div class="mini-table"><div><span>Laboratory</span><b>Records</b></div><div><span>Documentation</span><b>Data</b></div><div><span>Compliance</span><b>Review</b></div></div></div><span class="preview-label">Illustrative Project Preview</span></div>
+<div class="project-card__body">
+<span class="project-category">B2B Web Application</span>
+<h3 class="project-card__title">
+                        Cosmetry — Cosmetic Lab Platform
+                    </h3>
+<p class="project-card__description">
+                        Troubleshot application and data issues in a custom
+                        PHP MVC compliance platform, collaborating with
+                        engineers and clients to resolve production issues.
+                    </p>
+<div class="project-card__tech">
+<span>Custom PHP MVC</span>
+<span>MongoDB</span>
+<span>AWS</span>
+</div>
+</div>
+</article>
+<!-- PROJECT 06 -->
+<article class="project-card" id="project-printpartners">
+<div aria-hidden="true" class="project-showcase showcase--print"><span class="showcase__number">06 / REAL-TIME APPLICATION</span><div class="mini-dashboard"><div class="mini-dashboard__header"><span>Print Workspace</span></div><div class="mini-dashboard__stats"><div><small>Frontend</small><strong>Vue.js</strong></div><div><small>Connection</small><strong>WebSockets</strong></div></div><div class="mini-table"><div><span>Web Application</span><b>Vue</b></div><div><span>Backend Services</span><b>Laravel</b></div><div><span>Live Connection</span><b>Real-Time</b></div></div></div><span class="preview-label">Illustrative Project Preview</span></div>
+<div class="project-card__body">
+<span class="project-category">Full Stack Development</span>
+<h3 class="project-card__title">
+                        Print Partners — Web App Platform
+                    </h3>
+<p class="project-card__description">
+                        Worked on a web application using Vue.js, Nuxt.js,
+                        Laravel and WebSockets.
+                    </p>
+<div class="project-card__tech">
+<span>Vue.js</span>
+<span>Nuxt.js</span>
+<span>Laravel</span>
+<span>WebSockets</span>
+</div>
+</div>
 </article>
 </div>
 </div>
@@ -565,7 +643,7 @@
 </a>
 </div>
 <div class="contact__cta">
-<a class="btn btn--primary btn--large" href="#" id="contact-download-btn">
+<a class="btn btn--primary btn--large" href="Tanvi_Patel_Resume.pdf" id="contact-download-btn">
 <svg aria-hidden="true" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="20">
 <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
 <polyline points="7 10 12 15 17 10"></polyline>
@@ -583,22 +661,40 @@
 <footer class="footer" id="footer">
 <div class="footer__container">
 <div class="footer__top">
-<a aria-label="Back to top" class="footer__logo" href="#hero">
-<span class="nav__logo-bracket">&lt;</span>TP<span class="nav__logo-bracket"> /&gt;</span>
-</a>
-<p class="footer__tagline">Building scalable web solutions, one commit at a time.</p>
+<div class="footer__brand">
+<a aria-label="Back to top" class="footer__monogram" href="#hero">TP</a>
+<div>
+<h3 class="footer__name">Tanvi Patel</h3>
+<p class="footer__role">
+                        Full Stack Software Engineer
+                    </p>
 </div>
+</div>
+<div class="footer__social">
+<a href="https://linkedin.com/in/tanvi-patel-5247871b6" rel="noopener noreferrer" target="_blank">
+                    LinkedIn ↗
+                </a>
+<a href="https://github.com/TanviPatel1312" rel="noopener noreferrer" target="_blank">
+                    GitHub ↗
+                </a>
+<a href="mailto:pateltanu43@gmail.com">
+                    Email ↗
+                </a>
+</div>
+</div>
+<p class="footer__tagline">
+            Building reliable software. Creating meaningful impact.
+        </p>
 <div class="footer__bottom">
-<span class="footer__copyright">© 2026 Tanvi Patel. All rights reserved.</span>
-<div class="footer__links">
-<a aria-label="LinkedIn Profile" href="https://linkedin.com/in/tanvi-patel-5247871b6" rel="noopener noreferrer" target="_blank">LinkedIn</a>
-<a aria-label="GitHub Profile" href="https://github.com/TanviPatel1312" rel="noopener noreferrer" target="_blank">GitHub</a>
-<a aria-label="Send email" href="mailto:pateltanu43@gmail.com">Email</a>
-</div>
+<span class="footer__copyright">
+                © 2026 Tanvi Patel. All rights reserved.
+            </span>
+<a class="footer__backtop" href="#hero">
+                Back to top ↑
+            </a>
 </div>
 </div>
 </footer>
-
 <dialog class="modal" id="download-modal">
 <div class="modal__backdrop" data-close-modal=""></div>
 <div class="modal__content">
@@ -636,7 +732,6 @@
 <line x1="12" x2="12" y1="15" y2="3"></line>
 </svg>
 </a>
-
 </div>
 </div>
 </dialog>
